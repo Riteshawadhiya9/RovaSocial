@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inbox — RovaSocial</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald': '#0F5C45',
+        'tangerine': '#F28C28',
+        'emerald-soft': '#599E83',
+        'emerald-tint': '#0B3E2E',
+        'tangerine-tint': '#4D2600',
+        'primary': '#0F5C45',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0B3E2E',
+        'on-primary-container': '#AAF1D3',
+        'secondary': '#F28C28',
+        'on-secondary': '#111214',
+        'secondary-container': '#4D2600',
+        'on-secondary-container': '#FFB77D',
+        'surface': '#111214',
+        'surface-container-low': '#18191C',
+        'surface-container': '#1F2125',
+        'surface-container-high': '#27292E',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#9E9FA4',
+        'outline': '#2E3138',
+        'outline-variant': '#23252A',
+        'error': '#FF5449',
+        'on-error': '#111214',
+        'error-container': '#410002',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="mobile-backdrop" class="fixed inset-0 bg-surface/80 z-30 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 min-h-[1024px] w-60 bg-surface-container-low border-r border-outline flex flex-col justify-between transition-all duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+          <a href="../dashboard-overview/DashboardOverview.html" class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-8 h-8 rounded bg-primary flex items-center justify-center shrink-0 border border-emerald-soft/40">
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary shadow-[0_0_10px_rgba(242,140,40,0.6)]"></span>
+            </div>
+            <span data-design-text-token="title-md" class="sidebar-label font-headline text-title-md text-on-surface tracking-tight truncate">RovaSocial</span>
+          </a>
+          <button type="button" onclick="toggleSidebarCollapse()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md">dock_to_left</span>
+          </button>
+          <button type="button" onclick="toggleMobileSidebar(false)" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-body-md">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard-overview/DashboardOverview.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0">space_dashboard</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Overview</span>
+          </a>
+          <a href="../accounts/Accounts.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0">hub</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Accounts</span>
+          </a>
+          <a href="../content/Content.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0">article</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Content</span>
+          </a>
+          <a href="../calendar/Calendar.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0">calendar_month</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Calendar</span>
+          </a>
+          <a href="../inbox/Inbox.html" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-surface-container border border-secondary/40 text-on-surface shadow-[0_0_16px_rgba(242,140,40,0.14)]">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-md text-secondary shrink-0">inbox</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Inbox</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="sidebar-label inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-secondary text-on-secondary font-mono text-mono-sm tabular-nums">3</span>
+          </a>
+          <a href="../analytics/Analytics.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0">monitoring</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Analytics</span>
+          </a>
+          <a href="../content/Content.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0">perm_media</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Media Library</span>
+          </a>
+          <a href="../accounts/Accounts.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0">settings</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="sidebar-label flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline">
+          <span class="flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-soft"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">API Sync Ready</span>
+          </span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-emerald-soft">v2.4</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 bg-surface-container-low border-b border-outline px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" onclick="toggleMobileSidebar(true)" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline text-on-surface">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-surface-container border border-outline hover:border-emerald-soft/60 transition-colors duration-state-change">
+            <span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">RovaWare Technologies</span>
+            <span class="material-symbols-outlined text-body-md text-on-surface-variant">expand_more</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative hidden md:flex items-center w-72">
+            <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Search workspace</span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search posts, accounts, or threads..." class="w-full pl-10 pr-gutter-md py-gutter-xs rounded bg-surface-container border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-sm focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+          </label>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary"></span>
+          </button>
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline">
+            <img src="images/image_1.png" alt="Devon Brooks" class="w-8 h-8 rounded-full object-cover border border-outline">
+            <div class="hidden sm:flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface leading-tight">Devon Brooks</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant leading-tight">Growth Lead</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Inbox</h1>
+            <span data-component-id="badge-demo" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline text-on-surface-variant font-mono text-mono-sm">
+              <span data-design-text-token="mono-sm">Demo data</span>
+            </span>
+          </div>
+
+          <div role="tablist" aria-label="Inbox filter" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded bg-surface-container-low border border-outline w-fit">
+            <button role="tab" aria-selected="true" onclick="filterInbox(&#39;all&#39;, this)" class="px-gutter-md py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-sm">All</button>
+            <button role="tab" aria-selected="false" onclick="filterInbox(&#39;message&#39;, this)" class="px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Messages</button>
+            <button role="tab" aria-selected="false" onclick="filterInbox(&#39;comment&#39;, this)" class="px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Comments</button>
+          </div>
+        </section>
+
+        <!-- Two-Column Inbox -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <!-- Left Conversations List -->
+          <div id="thread-list" class="lg:col-span-5 bg-surface-container-low border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <button type="button" data-type="message" onclick="selectThread(&#39;kaito&#39;, this)" class="text-left p-gutter-md rounded bg-surface-container border border-secondary/60 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-2 h-2 rounded-full bg-secondary" aria-label="Unread"></span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kaito Tanaka</span>
+                  <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-xs rounded bg-primary-container text-on-primary-container font-mono text-mono-sm">IG · DM</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">12m ago</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Hey team! Are the v2.4 webhook retry headers documented yet?</p>
+            </button>
+
+            <button type="button" data-type="comment" onclick="selectThread(&#39;elena&#39;, this)" class="text-left p-gutter-md rounded bg-surface-container/60 border border-outline hover:border-emerald-soft/60 flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-2 h-2 rounded-full bg-secondary" aria-label="Unread"></span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Elena Rostova</span>
+                  <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-xs rounded bg-surface-container-high text-on-surface font-mono text-mono-sm">X · Reply</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">38m ago</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Typed payloads in SDK 3.0 saved us two hours of boilerplate today.</p>
+            </button>
+
+            <button type="button" data-type="comment" onclick="selectThread(&#39;marcus&#39;, this)" class="text-left p-gutter-md rounded bg-surface-container/60 border border-outline hover:border-emerald-soft/60 flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-2 h-2 rounded-full bg-secondary" aria-label="Unread"></span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Marcus Vance</span>
+                  <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-xs rounded bg-surface-container-high text-on-surface font-mono text-mono-sm">YT · Comment</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2h ago</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Will you share the Terraform module from the p99 latency breakdown?</p>
+            </button>
+
+            <button type="button" data-type="message" onclick="selectThread(&#39;priya&#39;, this)" class="text-left p-gutter-md rounded bg-surface-container/60 border border-outline hover:border-emerald-soft/60 flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Priya Nair</span>
+                  <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-xs rounded bg-surface-container-high text-on-surface font-mono text-mono-sm">FB · DM</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Yesterday</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">Thanks for sending over the enterprise sandbox credentials.</p>
+            </button>
+          </div>
+
+          <!-- Right Selected Conversation -->
+          <div class="lg:col-span-7 bg-surface-container-low border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <header class="pb-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h2 id="active-sender" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Kaito Tanaka</h2>
+                  <span id="active-badge" data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-mono text-mono-sm">Instagram · DM</span>
+                </div>
+                <span id="active-handle" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">@kaito_dev</span>
+              </div>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline text-emerald-soft font-label text-label-sm">Open</span>
+            </header>
+
+            <!-- Messages -->
+            <div id="message-thread" class="flex flex-col gap-gutter-md">
+              <div class="max-w-lg p-gutter-md rounded-md bg-surface-container border border-outline flex flex-col gap-gutter-xs">
+                <p id="active-msg-1" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Hey team! Are the v2.4 webhook retry headers documented yet? Looking to wire up exponential backoff in our staging worker.</p>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">12m ago</span>
+              </div>
+
+              <div class="self-end max-w-lg p-gutter-md rounded-md bg-primary-container border border-emerald-soft/40 flex flex-col gap-gutter-xs">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container">Hi Kaito — yes! Check `X-Rova-Retry-Attempt` under Webhooks → Retries in our v2.4 docs. Happy to share a sample payload if needed.</p>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container tabular-nums">Devon Brooks · Drafted</span>
+              </div>
+            </div>
+
+            <!-- Reply Box -->
+            <form onsubmit="sendReply(event)" class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+              <textarea id="reply-input" rows="3" placeholder="Write a reply..." class="w-full p-gutter-md rounded bg-surface-container border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Demo thread · Replies stay local in prototype mode.</span>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg shadow-[0_0_20px_rgba(242,140,40,0.22)] hover:brightness-110 whitespace-nowrap shrink-0">
+                  <span data-design-text-token="label-lg">Send reply</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const threads = {
+      kaito: { name: 'Kaito Tanaka', handle: '@kaito_dev', badge: 'Instagram · DM', msg: 'Hey team! Are the v2.4 webhook retry headers documented yet? Looking to wire up exponential backoff in our staging worker.' },
+      elena: { name: 'Elena Rostova', handle: '@elena_builds', badge: 'X · Reply', msg: 'Typed payloads in SDK 3.0 saved us two hours of boilerplate today. Cleanest DX update this year.' },
+      marcus: { name: 'Marcus Vance', handle: '@mvance_cloud', badge: 'YouTube · Comment', msg: 'Will you share the Terraform module from the p99 latency breakdown?' },
+      priya: { name: 'Priya Nair', handle: '@priyanair', badge: 'Facebook · DM', msg: 'Thanks for sending over the enterprise sandbox credentials. Everything is passing in CI.' }
+    };
+    function selectThread(id, btn) {
+      const t = threads[id];
+      document.getElementById('active-sender').textContent = t.name;
+      document.getElementById('active-handle').textContent = t.handle;
+      document.getElementById('active-badge').textContent = t.badge;
+      document.getElementById('active-msg-1').textContent = t.msg;
+      document.querySelectorAll('#thread-list button').forEach(b => {
+        b.className = 'text-left p-gutter-md rounded bg-surface-container/60 border border-outline hover:border-emerald-soft/60 flex flex-col gap-gutter-xs transition-colors duration-state-change';
+      });
+      btn.className = 'text-left p-gutter-md rounded bg-surface-container border border-secondary/60 flex flex-col gap-gutter-xs';
+    }
+    function filterInbox(type, clickedBtn) {
+      clickedBtn.parentElement.querySelectorAll('[role="tab"]').forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.className = 'px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm';
+      });
+      clickedBtn.setAttribute('aria-selected', 'true');
+      clickedBtn.className = 'px-gutter-md py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-sm';
+      document.querySelectorAll('#thread-list button').forEach(b => {
+        b.hidden = !(type === 'all' || b.getAttribute('data-type') === type);
+      });
+    }
+    function sendReply(e) {
+      e.preventDefault();
+      const input = document.getElementById('reply-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const bubble = document.createElement('div');
+      bubble.className = 'self-end max-w-lg p-gutter-md rounded-md bg-primary-container border border-emerald-soft/40 flex flex-col gap-gutter-xs';
+      bubble.innerHTML = '<p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container"></p><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-emerald-soft tabular-nums">Devon Brooks · Just now</span>';
+      bubble.querySelector('p').textContent = val;
+      document.getElementById('message-thread').appendChild(bubble);
+      input.value = '';
+    }
+    function toggleSidebarCollapse() {
+      const aside = document.getElementById('app-sidebar');
+      const labels = aside.querySelectorAll('.sidebar-label');
+      const isCollapsed = aside.classList.contains('w-16');
+      if (isCollapsed) { aside.classList.remove('w-16'); aside.classList.add('w-60'); labels.forEach(el => el.classList.remove('hidden')); }
+      else { aside.classList.remove('w-60'); aside.classList.add('w-16'); labels.forEach(el => el.classList.add('hidden')); }
+    }
+    function toggleMobileSidebar(open) {
+      const aside = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (open) { aside.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+      else { aside.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content — RovaSocial</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald': '#0F5C45',
+        'tangerine': '#F28C28',
+        'emerald-soft': '#599E83',
+        'emerald-tint': '#0B3E2E',
+        'tangerine-tint': '#4D2600',
+        'primary': '#0F5C45',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0B3E2E',
+        'on-primary-container': '#AAF1D3',
+        'secondary': '#F28C28',
+        'on-secondary': '#111214',
+        'secondary-container': '#4D2600',
+        'on-secondary-container': '#FFB77D',
+        'surface': '#111214',
+        'surface-container-low': '#18191C',
+        'surface-container': '#1F2125',
+        'surface-container-high': '#27292E',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#9E9FA4',
+        'outline': '#2E3138',
+        'outline-variant': '#23252A',
+        'error': '#FF5449',
+        'on-error': '#111214',
+        'error-container': '#410002',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="mobile-backdrop" class="fixed inset-0 bg-surface/80 z-30 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 min-h-[1024px] w-60 bg-surface-container-low border-r border-outline flex flex-col justify-between transition-all duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+          <a href="../dashboard-overview/DashboardOverview.html" class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-8 h-8 rounded bg-primary flex items-center justify-center shrink-0 border border-emerald-soft/40">
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary shadow-[0_0_10px_rgba(242,140,40,0.6)]"></span>
+            </div>
+            <span data-design-text-token="title-md" class="sidebar-label font-headline text-title-md text-on-surface tracking-tight truncate">RovaSocial</span>
+          </a>
+          <button type="button" onclick="toggleSidebarCollapse()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md">dock_to_left</span>
+          </button>
+          <button type="button" onclick="toggleMobileSidebar(false)" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-body-md">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard-overview/DashboardOverview.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0">space_dashboard</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Overview</span>
+          </a>
+          <a href="../accounts/Accounts.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0">hub</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Accounts</span>
+          </a>
+          <a href="../content/Content.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-surface-container border border-secondary/40 text-on-surface shadow-[0_0_16px_rgba(242,140,40,0.14)]">
+            <span class="material-symbols-outlined text-title-md text-secondary shrink-0">article</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Content</span>
+          </a>
+          <a href="../calendar/Calendar.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0">calendar_month</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Calendar</span>
+          </a>
+          <a href="../inbox/Inbox.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-md shrink-0">inbox</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Inbox</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="sidebar-label inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-secondary text-on-secondary font-mono text-mono-sm tabular-nums">3</span>
+          </a>
+          <a href="../analytics/Analytics.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0">monitoring</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Analytics</span>
+          </a>
+          <a href="../content/Content.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0">perm_media</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Media Library</span>
+          </a>
+          <a href="../accounts/Accounts.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0">settings</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg truncate">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="sidebar-label flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline">
+          <span class="flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-soft"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">API Sync Ready</span>
+          </span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-emerald-soft">v2.4</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 bg-surface-container-low border-b border-outline px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" onclick="toggleMobileSidebar(true)" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline text-on-surface">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-surface-container border border-outline hover:border-emerald-soft/60 transition-colors duration-state-change">
+            <span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">RovaWare Technologies</span>
+            <span class="material-symbols-outlined text-body-md text-on-surface-variant">expand_more</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative hidden md:flex items-center w-72">
+            <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Search workspace</span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search posts, accounts, or threads..." class="w-full pl-10 pr-gutter-md py-gutter-xs rounded bg-surface-container border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-sm focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary">
+          </label>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary"></span>
+          </button>
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline">
+            <img src="images/image_1.png" alt="Devon Brooks" class="w-8 h-8 rounded-full object-cover border border-outline">
+            <div class="hidden sm:flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface leading-tight">Devon Brooks</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant leading-tight">Growth Lead</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Content</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Manage drafts, scheduled releases, published posts, and failed deliveries.</p>
+          </div>
+          <a href="../create-post/CreatePost.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg shadow-[0_0_20px_rgba(242,140,40,0.22)] hover:brightness-110 transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Create post</span>
+          </a>
+        </section>
+
+        <!-- Filter Tabs -->
+        <section data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+          <div role="tablist" aria-label="Content status filter" class="inline-flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded bg-surface-container-low border border-outline w-fit">
+            <button role="tab" aria-selected="true" onclick="filterContent(&#39;all&#39;, this)" class="px-gutter-md py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-sm transition-colors duration-state-change">All (5)</button>
+            <button role="tab" aria-selected="false" onclick="filterContent(&#39;draft&#39;, this)" class="px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Drafts (1)</button>
+            <button role="tab" aria-selected="false" onclick="filterContent(&#39;scheduled&#39;, this)" class="px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Scheduled (2)</button>
+            <button role="tab" aria-selected="false" onclick="filterContent(&#39;published&#39;, this)" class="px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Published (1)</button>
+            <button role="tab" aria-selected="false" onclick="filterContent(&#39;failed&#39;, this)" class="px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Failed (1)</button>
+          </div>
+
+          <!-- Content Rows -->
+          <div id="content-list" class="flex flex-col gap-gutter-sm">
+            <!-- Row 1: Scheduled -->
+            <article data-status="scheduled" class="bg-surface-container-low border border-outline rounded-md p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+              <div class="flex items-start sm:items-center gap-gutter-md min-w-0">
+                <img src="images/image_2.png" alt="RovaEngine v2.4 release notes" class="w-24 h-16 rounded object-cover shrink-0 border border-outline">
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">RovaEngine v2.4 ships with zero-downtime edge webhooks and CLI telemetry.</p>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-xs rounded bg-surface-container border border-outline font-mono text-mono-sm text-on-surface">X</span>
+                    <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-xs rounded bg-surface-container border border-outline font-mono text-mono-sm text-on-surface">Instagram</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 30, 2026 · 14:00 UTC</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between md:justify-end gap-gutter-md shrink-0">
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-gutter-xs h-5 px-gutter-sm rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Scheduled
+                </span>
+                <div class="flex items-center gap-gutter-xs">
+                  <a href="../create-post/CreatePost.html" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline text-on-surface font-label text-label-sm hover:bg-surface-container-high">Edit</a>
+                  <button type="button" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline text-on-surface font-label text-label-sm hover:bg-surface-container-high">Reschedule</button>
+                  <button type="button" onclick="this.closest(&#39;article&#39;).remove()" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline text-error font-label text-label-sm hover:bg-error-container">Delete</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Row 2: Scheduled -->
+            <article data-status="scheduled" class="bg-surface-container-low border border-outline rounded-md p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+              <div class="flex items-start sm:items-center gap-gutter-md min-w-0">
+                <img src="images/image_3.png" alt="Multi-region latency architecture" class="w-24 h-16 rounded object-cover shrink-0 border border-outline">
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">How we reduced p99 API latency by 41% across multi-region clusters.</p>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-xs rounded bg-surface-container border border-outline font-mono text-mono-sm text-on-surface">YouTube</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 31, 2026 · 17:30 UTC</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between md:justify-end gap-gutter-md shrink-0">
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Scheduled
+                </span>
+                <div class="flex items-center gap-gutter-xs">
+                  <a href="../create-post/CreatePost.html" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline text-on-surface font-label text-label-sm hover:bg-surface-container-high">Edit</a>
+                  <button type="button" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline text-on-surface font-label text-label-sm hover:bg-surface-container-high">Reschedule</button>
+                  <button type="button" onclick="this.closest(&#39;article&#39;).remove()" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline text-error font-label text-label-sm hover:bg-error-container">Delete</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Row 3: Published -->
+            <article data-status="published" class="bg-surface-container-low border border-outline rounded-md p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+              <div class="flex items-start sm:items-center gap-gutter-md min-w-0">
+                <img src="images/image_4.png" alt="Engineering spotlight" class="w-24 h-16 rounded object-cover shrink-0 border border-outline">
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">SDK 3.0 Migration Guide: Faster local builds and typed webhook payloads.</p>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-xs rounded bg-surface-container border border-outline font-mono text-mono-sm text-on-surface">X</span>
+                    <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-xs rounded bg-surface-container border border-outline font-mono text-mono-sm text-on-surface">Facebook</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 29, 2026 · 16:00 UTC</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between md:justify-end gap-gutter-md shrink-0">
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-soft"></span>
+                  Published
+                </span>
+                <div class="flex items-center gap-gutter-xs">
+                  <a href="../analytics/Analytics.html" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline text-on-surface font-label text-label-sm hover:bg-surface-container-high">Stats</a>
+                  <button type="button" onclick="this.closest(&#39;article&#39;).remove()" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline text-error font-label text-label-sm hover:bg-error-container">Delete</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Row 4: Draft -->
+            <article data-status="draft" class="bg-surface-container-low border border-outline rounded-md p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+              <div class="flex items-start sm:items-center gap-gutter-md min-w-0">
+                <div class="w-24 h-16 rounded bg-surface-container border border-outline flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md text-on-surface-variant">draft</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">2027 Developer Roadmap Q&amp;A — live stream announcement thread.</p>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-xs rounded bg-surface-container border border-outline font-mono text-mono-sm text-on-surface">YouTube</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Unscheduled draft</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between md:justify-end gap-gutter-md shrink-0">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm">Draft</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <a href="../create-post/CreatePost.html" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline text-on-surface font-label text-label-sm hover:bg-surface-container-high">Edit</a>
+                  <button type="button" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline text-on-surface font-label text-label-sm hover:bg-surface-container-high">Reschedule</button>
+                  <button type="button" onclick="this.closest(&#39;article&#39;).remove()" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline text-error font-label text-label-sm hover:bg-error-container">Delete</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Row 5: Failed -->
+            <article data-status="failed" class="bg-surface-container-low border border-outline rounded-md p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+              <div class="flex items-start sm:items-center gap-gutter-md min-w-0">
+                <div class="w-24 h-16 rounded bg-error-container border border-error/40 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md text-on-error-container">error</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Security maintenance window notice for enterprise webhook customers.</p>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-xs rounded bg-surface-container border border-outline font-mono text-mono-sm text-on-surface">WhatsApp</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-error">Account disconnected</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between md:justify-end gap-gutter-md shrink-0">
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">Failed</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <a href="../accounts/Accounts.html" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline text-secondary font-label text-label-sm hover:border-secondary">Reconnect</a>
+                  <button type="button" onclick="this.closest(&#39;article&#39;).remove()" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline text-error font-label text-label-sm hover:bg-error-container">Delete</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebarCollapse() {
+      const aside = document.getElementById('app-sidebar');
+      const labels = aside.querySelectorAll('.sidebar-label');
+      const isCollapsed = aside.classList.contains('w-16');
+      if (isCollapsed) { aside.classList.remove('w-16'); aside.classList.add('w-60'); labels.forEach(el => el.classList.remove('hidden')); }
+      else { aside.classList.remove('w-60'); aside.classList.add('w-16'); labels.forEach(el => el.classList.add('hidden')); }
+    }
+    function toggleMobileSidebar(open) {
+      const aside = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (open) { aside.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+      else { aside.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+    }
+    function filterContent(status, clickedBtn) {
+      const tabs = clickedBtn.parentElement.querySelectorAll('[role="tab"]');
+      tabs.forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.className = 'px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change';
+      });
+      clickedBtn.setAttribute('aria-selected', 'true');
+      clickedBtn.className = 'px-gutter-md py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-sm transition-colors duration-state-change';
+
+      const rows = document.querySelectorAll('#content-list article');
+      rows.forEach(row => {
+        row.hidden = !(status === 'all' || row.getAttribute('data-status') === status);
+      });
+    }
+  </script>
+
+
+</body></html>

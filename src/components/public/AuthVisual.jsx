@@ -1,0 +1,6 @@
+import { BarChart3, CalendarDays, Image, MessageCircle } from 'lucide-react';
+import PlatformIcon from '../ui/PlatformIcon.jsx';
+
+export default function AuthVisual() {
+  return <div className="auth-visual" aria-hidden="true"><div className="auth-orbit auth-orbit-one" /><div className="auth-orbit auth-orbit-two" /><span className="auth-social auth-social-instagram"><PlatformIcon id="instagram" size={23} /></span><span className="auth-social auth-social-facebook"><PlatformIcon id="facebook" size={23} /></span><span className="auth-social auth-social-x"><PlatformIcon id="x" size={20} /></span><span className="auth-social auth-social-youtube"><PlatformIcon id="youtube" size={23} /></span><span className="auth-social auth-social-whatsapp"><PlatformIcon id="whatsapp" size={23} /></span><div className="auth-visual-card"><div className="auth-card-brand">R</div><div className="auth-card-line"><span /><span /><span /></div><div className="auth-card-chart"><BarChart3 size={21} />{[25, 36, 46, 58, 68, 81].map((height) => <i key={height} style={{ height: `${height}%` }} />)}</div><div className="auth-card-mini"><span><CalendarDays size={17} /></span><span><Image size={17} /></span><span><MessageCircle size={17} /></span></div></div></div>;
+}

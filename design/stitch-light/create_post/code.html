@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Post — RovaSocial</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-accent': '#4338CA',
+        'primary-tint': '#F2EFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'ig-bg': '#FDF2F8',
+        'ig-fg': '#BE185D',
+        'fb-bg': '#EFF6FF',
+        'fb-fg': '#1D4ED8',
+        'yt-bg': '#FEF2F2',
+        'yt-fg': '#B91C1C',
+        'wa-bg': '#ECFDF5',
+        'wa-fg': '#047857',
+        'light-primary': '#2A14B4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4338CA',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5A5893',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E3DFFF',
+        'light-on-secondary-container': '#16124C',
+        'light-tertiary': '#692400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCD',
+        'light-on-tertiary-container': '#360F00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F7FC',
+        'light-on-background': '#1B1B23',
+        'light-surface': '#F8F7FC',
+        'light-surface-dim': '#DCD8E4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1FA',
+        'light-surface-container': '#ECE9F5',
+        'light-surface-container-high': '#E4E1ED',
+        'light-surface-container-highest': '#DDD9E8',
+        'light-on-surface': '#1B1B23',
+        'light-surface-variant': '#E4E0F3',
+        'light-on-surface-variant': '#464554',
+        'light-outline': '#777586',
+        'light-outline-variant': '#DEDCE8',
+        'light-inverse-surface': '#302F39',
+        'light-inverse-on-surface': '#F3EFFB',
+        'light-inverse-primary': '#C3C0FF',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1F00A4',
+        'dark-primary-container': '#4338CA',
+        'dark-on-primary-container': '#E3DFFF',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#2C2961',
+        'dark-secondary-container': '#42407A',
+        'dark-on-secondary-container': '#E3DFFF',
+        'dark-tertiary': '#FFB597',
+        'dark-on-tertiary': '#591D00',
+        'dark-tertiary-container': '#8F3400',
+        'dark-on-tertiary-container': '#FFDBCD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#13121B',
+        'dark-on-background': '#E4E1ED',
+        'dark-surface': '#13121B',
+        'dark-surface-dim': '#13121B',
+        'dark-surface-bright': '#393842',
+        'dark-surface-container-lowest': '#0E0D15',
+        'dark-surface-container-low': '#1B1B23',
+        'dark-surface-container': '#1F1F27',
+        'dark-surface-container-high': '#2A2932',
+        'dark-surface-container-highest': '#35343D',
+        'dark-on-surface': '#E4E1ED',
+        'dark-surface-variant': '#464554',
+        'dark-on-surface-variant': '#C7C4D7',
+        'dark-outline': '#918FA0',
+        'dark-outline-variant': '#464554',
+        'dark-inverse-surface': '#E4E1ED',
+        'dark-inverse-on-surface': '#302F39',
+        'dark-inverse-primary': '#5148D7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" onclick="toggleMobileMenu()" class="fixed inset-0 bg-light-on-surface/30 z-30 hidden lg:hidden"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-5 flex items-center justify-between border-b border-light-outline-variant">
+          <a href="../overview/DashboardOverview.html" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
+            <div class="w-8 h-8 rounded bg-light-primary flex items-center justify-center text-light-on-primary shadow-sm">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface leading-none" data-design-text-token="title-md">RovaSocial</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant mt-0.5" data-design-text-token="label-sm">RovaWare Tech</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleMobileMenu()" aria-label="Close navigation menu" class="lg:hidden p-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary" class="p-3 flex flex-col gap-1">
+          <a href="../overview/DashboardOverview.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../accounts/Accounts.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">Accounts</span>
+          </a>
+          <a href="../content/Content.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-tint text-light-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">article</span>
+            <span data-design-text-token="label-lg">Content</span>
+          </a>
+          <a href="../calendar/Calendar.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Calendar</span>
+          </a>
+          <a href="../inbox/Inbox.html" class="flex items-center justify-between px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+              <span data-design-text-token="label-lg">Inbox</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+          <a href="../analytics/Analytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg">Analytics</span>
+          </a>
+          <a href="../content/Content.html#media-library" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">perm_media</span>
+            <span data-design-text-token="label-lg">Media Library</span>
+          </a>
+          <a href="../accounts/Accounts.html#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-light-outline-variant">
+        <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Prototype Mode</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Demo</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Connect platform APIs in Accounts to enable live sync.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMobileMenu()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface transition-colors duration-state-change">
+            <span class="w-5 h-5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center" data-design-text-token="label-sm">R</span>
+            <span class="font-label text-label-md text-light-on-surface hidden sm:inline" data-design-text-token="label-md">RovaWare Technologies</span>
+            <span class="font-label text-label-md text-light-on-surface sm:hidden" data-design-text-token="label-md">RovaWare</span>
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">unfold_more</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative hidden md:flex items-center w-64">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search posts, accounts..." aria-label="Search workspace" class="w-full pl-9 pr-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-sm placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-light-primary"></span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-light-outline-variant">
+            <img src="images/image_1.png" alt="Ritesh profile photo" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+            <div class="hidden sm:flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface leading-tight" data-design-text-token="label-md">Ritesh</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant leading-tight" data-design-text-token="label-sm">Intern, RovaWare</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 lg:p-8 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Create post</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Compose, attach media, and schedule across selected RovaWare channels.</p>
+          </div>
+          <a href="../content/Content.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Back to Content</span>
+          </a>
+        </div>
+
+        <!-- Prototype Mode Notice -->
+        <div class="p-4 rounded-md bg-warning-container/60 border border-warning/30 flex items-start gap-3" role="note">
+          <span class="material-symbols-outlined text-[20px] text-on-warning-container mt-0.5 shrink-0" aria-hidden="true">info</span>
+          <p class="font-body text-body-md text-on-warning-container" data-design-text-token="body-md">
+            <strong>Prototype mode:</strong> Publishing and scheduling run in demo mode unless a platform account is connected via API in Accounts.
+          </p>
+        </div>
+
+        <!-- Two-Column Editor + Live Preview -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Left Editor (7 cols) -->
+          <section class="xl:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-6">
+            <!-- Target Social Accounts -->
+            <div class="flex flex-col gap-2.5">
+              <label class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Selected social accounts</label>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="togglePlatform(this, &#39;Instagram&#39;)" data-selected="true" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-light-primary bg-primary-tint text-light-primary font-label text-label-md transition-colors duration-state-change">
+                  <span class="w-2 h-2 rounded-full bg-success"></span>
+                  <span data-design-text-token="label-md">Instagram (@rovaware.tech)</span>
+                </button>
+                <button type="button" onclick="togglePlatform(this, &#39;X&#39;)" data-selected="true" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-light-primary bg-primary-tint text-light-primary font-label text-label-md transition-colors duration-state-change">
+                  <span class="w-2 h-2 rounded-full bg-success"></span>
+                  <span data-design-text-token="label-md">X (@rovaware)</span>
+                </button>
+                <button type="button" onclick="togglePlatform(this, &#39;YouTube&#39;)" data-selected="false" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md hover:border-light-primary transition-colors duration-state-change">
+                  <span class="w-2 h-2 rounded-full bg-warning"></span>
+                  <span data-design-text-token="label-md">YouTube (Demo)</span>
+                </button>
+                <button type="button" onclick="togglePlatform(this, &#39;Facebook&#39;)" data-selected="false" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md hover:border-light-primary transition-colors duration-state-change">
+                  <span class="w-2 h-2 rounded-full bg-light-outline"></span>
+                  <span data-design-text-token="label-md">Facebook (Not connected)</span>
+                </button>
+                <button type="button" onclick="togglePlatform(this, &#39;WhatsApp&#39;)" data-selected="false" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md hover:border-light-primary transition-colors duration-state-change">
+                  <span class="w-2 h-2 rounded-full bg-light-outline"></span>
+                  <span data-design-text-token="label-md">WhatsApp (Not connected)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Caption / Text Area -->
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <label for="post-caption" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Post caption</label>
+                <span id="char-counter" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">138 / 280 chars</span>
+              </div>
+              <textarea id="post-caption" rows="5" oninput="updatePreview()" class="w-full p-3.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">Introducing RovaWare Analytics 2.4 — faster cohort breakdowns, cleaner CSV exports, and real-time webhook monitoring for engineering teams.</textarea>
+            </div>
+
+            <!-- Image / Video Upload Dropzone -->
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Media attachment</span>
+              <div class="p-5 rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                  <img src="images/image_2.png" alt="Attached launch banner" class="w-20 h-14 rounded object-cover border border-light-outline-variant">
+                  <div>
+                    <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">post_launch_banner.jpg</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">1280 x 720 px • Attached from Media Library</p>
+                  </div>
+                </div>
+                <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+                  <span data-design-text-token="label-md">Replace media</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Date & Time Picker -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Schedule date</span>
+                <input type="date" value="2026-12-30" class="w-full px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Schedule time (IST)</span>
+                <input type="time" value="10:30" class="w-full px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              </label>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-4 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="showToast(&#39;Saved to Drafts (Demo)&#39;)" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Save draft</span>
+              </button>
+              <div class="flex flex-wrap items-center gap-3">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="showToast(&#39;Scheduled for Dec 30 at 10:30 AM (Demo)&#39;)" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary-tint text-light-primary border border-light-primary/30 font-label text-label-lg hover:bg-light-primary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-lg">Schedule</span>
+                </button>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="showToast(&#39;Published in Prototype Mode&#39;)" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change shadow-sm">
+                  <span data-design-text-token="label-lg">Publish now</span>
+                </button>
+              </div>
+            </div>
+            <p id="action-toast" hidden class="font-label text-label-md text-success bg-success-container px-3.5 py-2 rounded" role="status"></p>
+          </section>
+
+          <!-- Right Live Preview Panel (5 cols) -->
+          <aside class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Live preview</h2>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Instagram &amp; X</span>
+            </header>
+
+            <!-- Social Card Preview -->
+            <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+              <div class="p-3.5 flex items-center gap-2.5 border-b border-light-outline-variant">
+                <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center">RW</div>
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface leading-tight" data-design-text-token="label-md">RovaWare Technologies</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant leading-tight" data-design-text-token="label-sm">@rovaware.tech • Just now</p>
+                </div>
+              </div>
+              <img src="images/image_2.png" alt="Post preview media" class="w-full h-52 object-cover">
+              <div class="p-4 flex flex-col gap-3">
+                <p id="preview-caption" class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Introducing RovaWare Analytics 2.4 — faster cohort breakdowns, cleaner CSV exports, and real-time webhook monitoring for engineering teams.</p>
+                <div class="pt-2 border-t border-light-outline-variant flex items-center justify-between text-light-on-surface-variant">
+                  <span class="inline-flex items-center gap-1 font-label text-label-sm"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">favorite_border</span> Like</span>
+                  <span class="inline-flex items-center gap-1 font-label text-label-sm"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble_outline</span> Comment</span>
+                  <span class="inline-flex items-center gap-1 font-label text-label-sm"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span> Share</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const isClosed = sidebar.classList.contains('-translate-x-full');
+      sidebar.classList.toggle('-translate-x-full', !isClosed);
+      backdrop.classList.toggle('hidden', !isClosed);
+    }
+
+    function updatePreview() {
+      const textarea = document.getElementById('post-caption');
+      const preview = document.getElementById('preview-caption');
+      const counter = document.getElementById('char-counter');
+      const text = textarea.value;
+      preview.textContent = text || 'Your post caption preview will appear here...';
+      counter.textContent = text.length + ' / 280 chars';
+    }
+
+    function togglePlatform(btn) {
+      const isSelected = btn.getAttribute('data-selected') === 'true';
+      btn.setAttribute('data-selected', String(!isSelected));
+      if (!isSelected) {
+        btn.classList.remove('border-light-outline-variant', 'bg-light-surface-container-low', 'text-light-on-surface-variant');
+        btn.classList.add('border-light-primary', 'bg-primary-tint', 'text-light-primary');
+      } else {
+        btn.classList.remove('border-light-primary', 'bg-primary-tint', 'text-light-primary');
+        btn.classList.add('border-light-outline-variant', 'bg-light-surface-container-low', 'text-light-on-surface-variant');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('action-toast');
+      toast.textContent = msg;
+      toast.hidden = false;
+    }
+  </script>
+
+
+</body></html>

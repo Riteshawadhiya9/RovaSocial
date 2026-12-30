@@ -1,0 +1,9 @@
+import { CalendarDays, ChartNoAxesCombined, Image as ImageIcon, MessageCircle, PenLine } from 'lucide-react';
+import PlatformIcon from '../ui/PlatformIcon.jsx';
+
+export default function ProductVisual({ compact = false }) {
+  return <div className={`product-visual${compact ? ' product-visual-compact' : ''}`} aria-label="Illustrative RovaSocial dashboard preview, demo data">
+    <div className="product-visual-bar"><span><span className="product-visual-mark">R</span> RovaSocial</span><span className="product-visual-dots">● ● ●</span></div>
+    <div className="product-visual-body"><div className="product-visual-side"><span className="pv-active"><ChartNoAxesCombined size={13} /> Overview</span><span><CalendarDays size={13} /> Calendar</span><span><PenLine size={13} /> Content</span><span><MessageCircle size={13} /> Inbox</span></div><div className="product-visual-main"><div className="pv-head"><div><small>WORKSPACE PREVIEW</small><strong>Content calendar</strong></div><span>Demo data</span></div><div className="pv-week"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div><div className="pv-calendar">{Array.from({ length: 15 }, (_, index) => <div className="pv-day" key={index}><small>{index + 1}</small>{[2, 5, 8, 11].includes(index) && <span className={`pv-event pv-event-${index}`}><ImageIcon size={10} /> Plan</span>}</div>)}</div></div><div className="product-visual-insights"><strong>Insights</strong><span className="pv-demo">Demo data</span><div className="pv-bars">{[30, 55, 42, 70, 60, 90].map((height, index) => <i key={index} style={{ height: `${height}%` }} />)}</div><strong>Channels</strong><div className="pv-channel"><PlatformIcon id="instagram" /> <span>Instagram</span><small>Not connected</small></div><div className="pv-channel"><PlatformIcon id="facebook" /> <span>Facebook</span><small>Not connected</small></div></div></div>
+  </div>;
+}
